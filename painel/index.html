@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Pedro Bortot</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/assets/fonts/public-sans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--bg:#0a0a0c;--sup:#16161a;--borda-2:#26262e;--borda-3:#3a3a44;--txt:#f2f2f0;--txt-3:#a3a3ab;--roxo:#7b2cbf;--roxo-2:#9d4edd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font:15px/1.45 "Public Sans",system-ui,sans-serif}
+.entrar{max-width:22rem;margin:0 auto;padding:18vh 20px 40px}
+.entrar h1{font:700 26px "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 6px}
+.entrar p{color:var(--txt-3);margin:0 0 24px}
+label{display:block;font-size:13px;color:var(--txt-3);margin:14px 0 6px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--borda-3);background:var(--sup);color:var(--txt);font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid var(--roxo-2);outline-offset:2px}
+.btn{width:100%;margin-top:22px;min-height:46px;border:0;border-radius:8px;background:var(--roxo);color:#fff;font:600 15px "Public Sans",system-ui,sans-serif;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:wait}
+.erro{color:#ff8a8a;min-height:1.4em;margin-top:12px;font-size:14px}
+.topo{display:flex;justify-content:flex-end;max-width:64rem;margin:0 auto;padding:16px 16px 0}
+.sair{background:none;border:1px solid var(--borda-3);color:var(--txt-3);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<form class="entrar" id="entrar" hidden>
+  <h1>Painel do seu site</h1>
+  <p>Quantas pessoas visitaram, o que viram e em que clicaram.</p>
+  <label for="usuario">Site</label>
+  <input id="usuario" name="usuario" placeholder="seusite.com.br" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="senha">Senha</label>
+  <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+  <button class="btn" id="botao">Entrar</button>
+  <p class="erro" id="erro" role="alert"></p>
+</form>
+
+<div id="painel" hidden>
+  <div class="topo"><button class="sair" id="sair" type="button">Sair</button></div>
+  <main id="miolo"></main>
+</div>
+
+<script>
+(function () {
+  // Mesmo domínio: o Worker do site repassa para o analytics, a senha não sai daqui
+  var API = '/painel/api';
+  var CHAVE = 'painel_login'; // sessionStorage: some ao fechar a aba
+
+  var form = document.getElementById('entrar');
+  var erro = document.getElementById('erro');
+  var botao = document.getElementById('botao');
+
+  function lerLogin() { try { return sessionStorage.getItem(CHAVE); } catch (e) { return null; } }
+  function gravarLogin(v) { try { sessionStorage.setItem(CHAVE, v); } catch (e) { /* aba privada: pede de novo */ } }
+  function apagarLogin() { try { sessionStorage.removeItem(CHAVE); } catch (e) { /* idem */ } }
+
+  // btoa só aceita latin1; isso deixa passar senha com acento
+  function codificar(usuario, senha) {
+    var bytes = new TextEncoder().encode(usuario + ':' + senha);
+    return btoa(String.fromCharCode.apply(null, bytes));
+  }
+
+  function mostrarLogin(msg) {
+    document.getElementById('painel').hidden = true;
+    form.hidden = false;
+    erro.textContent = msg || '';
+    botao.disabled = false;
+  }
+
+  function carregar(login) {
+    return fetch(API + location.search, { headers: { Authorization: 'Basic ' + login } })
+      .then(function (r) {
+        return r.json().then(function (dados) { return { ok: r.ok, dados: dados }; });
+      })
+      .then(function (res) {
+        if (!res.ok) {
+          apagarLogin();
+          mostrarLogin(res.dados.erro || 'Não deu para entrar.');
+          return;
+        }
+        gravarLogin(login);
+        document.title = res.dados.titulo;
+        var estilo = document.getElementById('estilo-painel') || document.head.appendChild(document.createElement('style'));
+        estilo.id = 'estilo-painel';
+        estilo.textContent = res.dados.estilo; // cores e logo do cliente vêm do Worker
+        // O Worker já escapa tudo que veio dos sites medidos
+        document.getElementById('miolo').innerHTML = res.dados.html;
+        form.hidden = true;
+        document.getElementById('painel').hidden = false;
+      })
+      .catch(function () {
+        mostrarLogin('Sem conexão com o painel. Tente de novo em alguns segundos.');
+      });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    botao.disabled = true;
+    erro.textContent = '';
+    var usuario = document.getElementById('usuario').value.trim().toLowerCase();
+    carregar(codificar(usuario, document.getElementById('senha').value));
+  });
+
+  document.getElementById('sair').addEventListener('click', function () {
+    apagarLogin();
+    location.href = location.pathname;
+  });
+
+  var salvo = lerLogin();
+  if (salvo) carregar(salvo);
+  else mostrarLogin();
+})();
+</script>
+</body>
+</html>

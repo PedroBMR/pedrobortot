@@ -1,0 +1,19 @@
+{
+  "$schema": "../analytics-proprio/node_modules/wrangler/config-schema.json",
+  "name": "pedrobortot",
+  "main": "_worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // www → sem www e /painel/api passam pelo Worker antes dos arquivos
+    "run_worker_first": true
+  },
+  "services": [{ "binding": "ANALYTICS", "service": "analytics-proprio" }],
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "pedrobortot.com.br", "custom_domain": true },
+    { "pattern": "www.pedrobortot.com.br", "custom_domain": true }
+  ]
+}

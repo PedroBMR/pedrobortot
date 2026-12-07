@@ -15,12 +15,21 @@ Vitrine de venda de sites. Uma página, HTML puro, sem build e sem dependência.
 
 ## Publicar
 
-Um push no `main` publica: o workflow em `.github/workflows/deploy.yml` copia os
-arquivos e manda para o Pages, sem build. Para publicar sem alterar nada:
+Desde 07/12/2026 o site roda na Cloudflare (Worker `pedrobortot`, arquivos estáticos + `_worker/`).
+O push no GitHub só guarda o código; quem publica é:
 
 ```bash
-gh workflow run deploy.yml --repo PedroBMR/pedrobortot
+../analytics-proprio/node_modules/.bin/wrangler deploy
 ```
+
+| Arquivo | O que é |
+|---|---|
+| `_worker/index.js` | www → sem www, e `/painel/api` repassado ao Worker `analytics-proprio` |
+| `painel/` | página de login do painel de visitas e logos dos clientes (`painel/marcas/`) |
+| `wrangler.jsonc` | domínios e ligações do Worker |
+| `.assetsignore` | o que não vai para o ar |
+
+O workflow do GitHub Pages ficou só manual, como plano B.
 
 ## Ver local
 

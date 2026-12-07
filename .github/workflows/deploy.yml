@@ -3,9 +3,9 @@ name: Deploy to GitHub Pages
 # O site é HTML puro: não tem build. O job só separa os arquivos publicáveis
 # e manda para o Pages.
 
+# Desligado no push desde 07/12/2026: o site passou para a Cloudflare (ver README).
+# Fica só a mão, como plano B, caso um dia precise voltar para o Pages.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
