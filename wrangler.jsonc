@@ -11,7 +11,7 @@
     "run_worker_first": true
   },
   "services": [{ "binding": "ANALYTICS", "service": "analytics-proprio" }],
-  "workers_dev": true,
+  "workers_dev": false,
   "routes": [
     { "pattern": "pedrobortot.com.br", "custom_domain": true },
     { "pattern": "www.pedrobortot.com.br", "custom_domain": true }
