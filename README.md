@@ -7,6 +7,8 @@ Vitrine de venda de sites. Uma página, HTML puro, sem build e sem dependência.
 | Arquivo | O que é |
 |---|---|
 | `index.html` | a página inteira — texto, CSS e JS embutidos |
+| `privacidade.html` | como o site trata dados de quem visita; o aviso do contador aponta para ela |
+| `assets/ga.js` | Google Analytics, que só liga depois do Aceitar do aviso |
 | `404.html` | quem cai num endereço que não existe (inclusive os do portfólio antigo) |
 | `assets/fonts/` | as 4 fontes, auto-hospedadas — a página não chama o Google Fonts |
 | `assets/prints/` | prints dos sites de cliente usados como exemplo |

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidade · Pedro Bortot</title>
+<meta name="description" content="Como o site pedrobortot.com.br trata os dados de quem visita.">
+<link rel="canonical" href="https://pedrobortot.com.br/privacidade">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/assets/fonts/public-sans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0a0c;--sup:#16161a;--borda-2:#26262e;--txt:#f2f2f0;--txt-2:#b6b6bc;--roxo:#7b2cbf;--roxo-2:#9d4edd;--roxo-3:#c77dff;
+  --display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;justify-items:center;background:var(--bg);color:var(--txt);
+  font:400 17px/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:40px max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px))}
+main{max-width:40rem}
+h2{font:700 22px/1.2 var(--display);margin:40px 0 0}
+a{color:var(--roxo-3)}
+button.btn{border:0;cursor:pointer}
+h1{font:800 clamp(32px,7vw,56px)/1.02 var(--display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{color:var(--txt-2);margin:18px 0 0}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:16px 28px;border-radius:99px;font:700 16px/1 var(--display);text-decoration:none;background:var(--roxo);color:#fff}
+.btn-2{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1px var(--borda-2)}
+@media (hover:hover){.btn:hover{background:var(--roxo-2)}.btn-2:hover{background:var(--sup)}}
+:focus-visible{outline:2px solid var(--roxo-3);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacidade</h1>
+  <p>Como este site trata os dados de quem visita. Revisado em 11/12/2026.</p>
+
+  <h2>Quem é o responsável</h2>
+  <p>Pedro Luiz Bortot Monteiro do Rosário, Pato Branco, PR. Para qualquer assunto de dados: <a href="mailto:contato@pedrobortot.com.br">contato@pedrobortot.com.br</a>.</p>
+
+  <h2>Contato</h2>
+  <p>O site não tem formulário. Os botões de WhatsApp e e-mail abrem o aplicativo no seu aparelho, e a conversa acontece lá, sob as regras de cada serviço.</p>
+
+  <h2>Contagem de visitas</h2>
+  <p>Na primeira visita aparece um aviso com dois botões do mesmo tamanho. Se você recusar, nada é contado. Se aceitar, o site registra as páginas abertas, os botões e links clicados, quanto da página foi lido e por quanto tempo, a velocidade de abertura, a cidade e o país aproximados, o tipo de aparelho, o navegador e o link pelo qual você chegou. Para contar pessoas, e não só acessos, o navegador guarda um número aleatório, que não é cookie e não diz quem você é. Nome, e-mail e telefone nunca entram nessa contagem.</p>
+  <p>A contagem é feita por um serviço próprio, hospedado na Cloudflare. Base legal: consentimento (LGPD, art. 7º, I). Você pode mudar de ideia quando quiser:</p>
+  <div class="acoes"><button class="btn btn-2" type="button" onclick="window.medicaoRever && medicaoRever()">Rever minha escolha</button></div>
+
+  <h2>Google Analytics</h2>
+  <p>Se você aceitar a contagem de visitas, o site também liga o Google Analytics, do Google, que conta acessos de forma agregada. Ele grava cookies no seu navegador (os _ga, que duram até 2 anos), e os dados são tratados pelo Google também fora do Brasil (transferência internacional, art. 33 da LGPD). Se recusar, ele não é carregado. Se recusar depois de ter aceitado, ele é desligado e os cookies _ga são apagados. Base legal: consentimento (art. 7º, I).</p>
+
+  <h2>O que o servidor registra sozinho</h2>
+  <p>Como todo servidor da internet, o da hospedagem (Cloudflare) registra endereço IP, data, hora e a página pedida. Esses registros servem para entregar a página e barrar ataques, ficam com o provedor e não são usados para traçar perfil de ninguém. Base legal: legítimo interesse em segurança (art. 7º, IX).</p>
+
+  <h2>Seus direitos</h2>
+  <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar os seus dados, sem precisar justificar, pelo e-mail acima.</p>
+
+  <div class="acoes"><a class="btn" href="/">Voltar ao site</a></div>
+</main>
+<script src="/assets/ga.js"></script>
+<script src="https://dados.pedrobortot.com.br/a.js" data-site="pedrobortot.com.br" data-privacidade="/privacidade" data-cor="#7b2cbf" defer></script>
+</body>
+</html>

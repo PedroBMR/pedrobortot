@@ -26,14 +26,8 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- Google Analytics 4 (mesma propriedade do site antigo) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NVGNTF04MS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NVGNTF04MS');
-</script>
+<!-- Google Analytics 4: só liga depois do Aceitar no aviso do contador, ver assets/ga.js -->
+<script src="/assets/ga.js"></script>
 
 <script type="application/ld+json">
 {
@@ -438,7 +432,7 @@ details p{margin:-6px 0 16px;color:var(--txt-3);font-size:15.5px;max-width:60ch}
   Pedro Luiz Bortot Monteiro do Rosário · Pato Branco, PR<br>
   <a href="https://wa.me/5546999355001" target="_blank" rel="noopener">(46) 99935-5001</a> ·
   <a href="mailto:contato@pedrobortot.com.br">contato@pedrobortot.com.br</a><br>
-  © 2026
+  © 2026 · <a href="/privacidade">Privacidade</a>
 </footer>
 
 <a class="zap-flutua" id="zap-flutua" href="https://wa.me/5546999355001?text=Oi%2C%20Pedro!%20Vi%20seu%20site%20e%20quero%20saber%20como%20fica%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp (abre em nova aba)">
@@ -528,6 +522,6 @@ details p{margin:-6px 0 16px;color:var(--txt-3);font-size:15.5px;max-width:60ch}
   }
 })();
 </script>
-<script src="https://dados.pedrobortot.com.br/a.js" data-site="pedrobortot.com.br" data-cor="#7b2cbf" defer></script>
+<script src="https://dados.pedrobortot.com.br/a.js" data-site="pedrobortot.com.br" data-privacidade="/privacidade" data-cor="#7b2cbf" defer></script>
 </body>
 </html>
